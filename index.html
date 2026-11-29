@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamburgers 4 All</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a family-run drive-thru burger stand, friendly and hungry
+   IDEA a classic drive-in: navy fascia sign, red pillars, red-and-white checkered burger paper
+   PICTURE a burger that stacks itself layer by layer, beside a real burger photo on checkered paper
+   COLOUR navy #1f2a44 dominant (their sign), checker red #d62828, white, mustard #ffcc33 accent
+   TYPE Alfa Slab One (drive-in signage) + Work Sans
+   LAYOUT laptop: name and buttons left, stacking burger and photo right on navy; phone: name, burger, buttons */
+:root{color-scheme:light;--navy:#1f2a44;--navy2:#151d31;--red:#d62828;--mus:#ffcc33;--ink:#1b1f2b;--bg:#ffffff;--soft:#f5f6f9;--mute:#5d6475}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.check{height:18px;background:conic-gradient(var(--red) 25%,#fff 0 50%,var(--red) 0 75%,#fff 0) 0 0/18px 18px}
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Alfa Slab One",Rockwell,serif;font-size:22px;color:#fff}
+.logo b{color:var(--mus);font-weight:400}
+.logo svg{width:34px;height:34px;flex:none}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:700;color:#fff}
+.links a:hover{color:var(--mus)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font:800 16px "Work Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.tab:focus-visible,.links a:focus-visible,.stackbtn:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.b-red{background:var(--red);color:#fff}
+.b-mus{background:var(--mus);color:var(--ink)}
+.b-line{border-color:#fff;color:#fff}
+.b-line:hover{background:#fff;color:var(--navy)}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-6%;top:-20%;width:60%;height:140%;background:radial-gradient(closest-side,rgba(255,204,51,.16),transparent);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.sign{display:inline-block;background:var(--red);color:#fff;font-weight:800;padding:6px 14px;border-radius:8px;font-size:15px;animation:fade .6s both}
+.name{font-size:clamp(56px,8.6vw,118px);line-height:.95;margin-top:16px}
+.name .l{display:block;animation:slam .7s cubic-bezier(.2,1.4,.4,1) both}
+.name .l:nth-child(2){animation-delay:.15s;color:var(--mus)}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:31em;margin:20px 0 26px;animation:fade .7s .4s both}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;animation:fade .7s .5s both}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;animation:fade .7s .6s both}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip b{color:var(--mus)}
+.scene{position:relative;height:clamp(380px,40vw,520px)}
+.photo{position:absolute;right:0;top:0;width:52%;border:7px solid #fff;border-radius:14px;overflow:hidden;transform:rotate(5deg);box-shadow:0 20px 40px rgba(0,0,0,.35);animation:drop .9s .2s cubic-bezier(.2,.9,.3,1.15) both}
+.photo img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.stackbtn{position:absolute;left:0;bottom:0;width:66%;background:none;border:0;padding:0;cursor:pointer}
+.stackbtn svg{width:100%;height:auto;overflow:visible}
+.ly{animation:stack .55s cubic-bezier(.3,1.5,.5,1) both}
+.l1{animation-delay:.5s}.l2{animation-delay:.7s}.l3{animation-delay:.9s}.l4{animation-delay:1.1s}.l5{animation-delay:1.3s}.l6{animation-delay:1.5s}.l7{animation-delay:1.7s}
+.stackbtn.again .ly{animation-name:stack2}
+.hint{position:absolute;left:6%;bottom:-8px;font-size:13px;font-weight:700;opacity:.8}
+.badge{position:absolute;z-index:3;right:6%;bottom:8%;width:120px;height:120px;border-radius:50%;background:var(--mus);color:var(--ink);display:grid;place-items:center;text-align:center;font-family:"Alfa Slab One",Rockwell,serif;font-size:19px;line-height:1.05;transform:rotate(-10deg);box-shadow:0 10px 24px rgba(0,0,0,.3);animation:spin .9s 1.9s both}
+.badge small{display:block;font:800 12px "Work Sans",sans-serif;margin-top:4px}
+/* marquee */
+.marq{background:var(--mus);overflow:hidden;white-space:nowrap}
+.track{display:inline-flex;animation:slide 28s linear infinite;padding:13px 0}
+.track span{font-family:"Alfa Slab One",Rockwell,serif;font-size:clamp(20px,2.6vw,28px);padding:0 20px}
+.track span:nth-child(even){color:var(--red)}
+/* menu */
+.mhead{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.mhead p{margin:8px 0 0;color:var(--mute);max-width:38em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--navy);background:#fff;font:800 15px "Work Sans",sans-serif;cursor:pointer;color:var(--navy)}
+.tab[aria-pressed=true]{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.item{background:var(--soft);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px;animation:rise .4s both;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.item:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(31,42,68,.12)}
+.item.hot:before{content:"Popular";position:absolute;right:-30px;top:14px;transform:rotate(35deg);background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:3px 34px}
+.item .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-right:28px}
+.item h3{font-size:21px}
+.price{font-family:"Alfa Slab One",Rockwell,serif;font-size:20px;color:var(--red);white-space:nowrap}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+/* combo */
+.combo{background:var(--red);color:#fff;position:relative}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.combo p{font-size:18px;max-width:32em}
+.plate{background:#fff;color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.2)}
+.plate div{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:2px dashed #e6e8ee;padding-bottom:10px}
+.plate div:last-child{border:0;padding:0}
+.plate b{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;font-size:19px}
+.plate span{font-family:"Alfa Slab One",Rockwell,serif;color:var(--red);white-space:nowrap}
+/* drive thru */
+.dgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.dpic{border-radius:18px;overflow:hidden;border:6px solid var(--navy);transform:rotate(-2deg)}
+.dpic img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-top:24px}
+.fact{background:var(--soft);border-radius:14px;padding:14px}
+.fact b{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;font-size:26px;display:block;color:var(--navy)}
+.fact span{color:var(--mute);font-size:14px}
+/* reviews */
+.revs{background:var(--navy);color:#fff}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
+blockquote{margin:0;background:#fff;color:var(--ink);border-radius:18px;padding:24px;font-size:20px;font-weight:700;line-height:1.35;position:relative}
+blockquote:after{content:"";position:absolute;left:28px;bottom:-14px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
+.stars{color:var(--red);letter-spacing:2px;margin-bottom:8px}
+blockquote cite{display:block;margin-top:12px;font-size:14px;font-style:normal;font-weight:500;color:var(--mute)}
+/* visit */
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--soft);border-radius:18px;padding:24px}
+.card h3{font-size:22px;margin-bottom:10px;color:var(--navy)}
+.card p{margin:0 0 6px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:4px 0;border-bottom:1px solid #e3e6ec}
+.hours td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+footer{background:var(--navy2);color:#d7dbe6;padding:26px max(5vw,16px);font-size:14px}
+.fgrid{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+/* motion */
+@keyframes slam{from{transform:translateX(-40px) skewX(-8deg);opacity:0}}
+@keyframes fade{from{transform:translateY(16px);opacity:0}}
+@keyframes drop{from{transform:translateY(-60px) rotate(20deg);opacity:0}}
+@keyframes stack{from{transform:translateY(-240px);opacity:0}60%{opacity:1}}
+@keyframes stack2{from{transform:translateY(-240px);opacity:0}60%{opacity:1}}
+@keyframes spin{from{transform:rotate(-200deg) scale(0)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+@keyframes up{from{transform:translateY(46px)}}
+@supports (animation-timeline:view()){.sec-in{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media (max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+.hgrid,.cgrid,.dgrid{grid-template-columns:minmax(0,1fr)}
+.scene{height:min(96vw,430px)}
+.links{display:none}
+.nav .b-red{margin-left:auto}
+.badge{width:96px;height:96px;font-size:16px}
+.nav{flex-wrap:nowrap}
+.logo{font-size:18px}
+.nav .b-red{padding:0 14px;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<nav><div class="nav">
+  <a class="logo" href="#top" aria-label="Hamburgers 4 All home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 18c0-8 6-12 14-12s14 4 14 12z" fill="#e9a44a"/><rect x="5" y="19" width="30" height="5" rx="2.5" fill="#6b3b1f"/><rect x="6" y="24" width="28" height="3" fill="#ffcc33"/><path d="M6 28h28c0 4-4 6-14 6S6 32 6 28z" fill="#e9a44a"/></svg>Hamburgers <b>4 All</b></a>
+  <div class="links"><a href="#menu">Menu</a><a href="#combos">Combos</a><a href="#about">About</a><a href="#visit">Visit</a></div>
+  <a class="btn b-red" href="tel:+15199150667">Call to order</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap hgrid">
+  <div>
+    <span class="sign">Drive-thru &amp; take-out</span>
+    <h1 class="name"><span class="l">Hamburgers</span><span class="l">4 All</span></h1>
+    <p class="lede">Homemade burgers made in-house, Philly cheesesteaks, Coney Island hot dogs and milkshakes. Pull up to the drive-thru on Jefferson Blvd and grab a combo.</p>
+    <div class="ctas">
+      <a class="btn b-mus" href="#menu">See the menu</a>
+      <a class="btn b-line" href="tel:+15199150667">(519) 915-0667</a>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>★ 4.7</b> from 400+ Google reviews</span>
+      <span class="chip">Combos with fries &amp; a pop</span>
+    </div>
+  </div>
+  <div class="scene">
+    <figure class="photo" style="margin:0"><img src="burger.jpg" alt="Double cheeseburger on red and white checkered paper"></figure>
+    <button class="stackbtn" id="stack" type="button" aria-label="Stack the burger again">
+      <svg viewBox="0 0 360 300" aria-hidden="true">
+        <defs><linearGradient id="bun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b25a"/><stop offset="1" stop-color="#c97a2b"/></linearGradient></defs>
+        <ellipse cx="180" cy="290" rx="150" ry="10" fill="rgba(0,0,0,.25)"/>
+        <g class="ly l1"><path d="M40 250h280c0 22-40 34-140 34S40 272 40 250z" fill="url(#bun)"/></g>
+        <g class="ly l2"><rect x="30" y="222" width="300" height="32" rx="16" fill="#5a2f17"/><rect x="40" y="226" width="280" height="6" rx="3" fill="#7a4424"/></g>
+        <g class="ly l3"><path d="M34 218h292l-22 26-30-14-26 22-30-22-28 22-26-22-28 22-28-22-26 16z" fill="#ffcc33"/></g>
+        <g class="ly l4"><rect x="30" y="190" width="300" height="30" rx="15" fill="#5a2f17"/><rect x="40" y="194" width="280" height="6" rx="3" fill="#7a4424"/></g>
+        <g class="ly l5"><path d="M28 186c18-14 30 8 48-4s30 10 48-2 32 10 50-2 30 10 48-2 32 10 48-2 30 8 40 4l2 8H26z" fill="#4caf50"/><rect x="60" y="176" width="70" height="12" rx="6" fill="#e53935"/><rect x="200" y="176" width="70" height="12" rx="6" fill="#e53935"/></g>
+        <g class="ly l6"><path d="M40 176c0-70 60-104 140-104s140 34 140 104z" fill="url(#bun)"/><g fill="#fff4d6"><ellipse cx="120" cy="110" rx="7" ry="3.5" transform="rotate(-20 120 110)"/><ellipse cx="160" cy="96" rx="7" ry="3.5"/><ellipse cx="200" cy="104" rx="7" ry="3.5" transform="rotate(15 200 104)"/><ellipse cx="240" cy="120" rx="7" ry="3.5" transform="rotate(25 240 120)"/><ellipse cx="140" cy="132" rx="7" ry="3.5"/><ellipse cx="190" cy="128" rx="7" ry="3.5" transform="rotate(-10 190 128)"/><ellipse cx="96" cy="140" rx="7" ry="3.5" transform="rotate(-30 96 140)"/><ellipse cx="262" cy="150" rx="7" ry="3.5" transform="rotate(30 262 150)"/></g><path d="M86 120c20-26 50-36 76-38" stroke="#fff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+        <g class="ly l7"><path d="M176 20h8v60h-8z" fill="#c9a06a"/><path d="M184 22l40 12-40 12z" fill="#d62828"/></g>
+      </svg>
+    </button>
+    <span class="hint">Tap the burger</span>
+    <div class="badge">MADE<br>IN-HOUSE<small>Homemade patties</small></div>
+  </div>
+</div></header>
+<div class="check" aria-hidden="true"></div>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band" id="menu"><div class="wrap">
+  <div class="mhead sec-in">
+    <div><h2>The menu</h2><p>Every burger comes with lettuce, tomato, onion, ketchup and mayo unless noted. Make it a combo with fries and a can of pop.</p></div>
+    <div class="tabs" role="group" aria-label="Filter menu" id="tabs"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Demo website: menu items and most prices come from Hamburgers 4 All's delivery listing; extras show sample prices for preview only.</p>
+</div></section>
+
+<section class="combo band" id="combos"><div class="wrap cgrid">
+  <div class="sec-in">
+    <h2>Make it a combo</h2>
+    <p>Add fries and a can of pop to your favourite. It's the easiest lunch on Jefferson Blvd.</p>
+    <a class="btn b-mus" href="tel:+15199150667">Call ahead for pickup</a>
+  </div>
+  <div class="plate sec-in" id="plate"></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap dgrid">
+  <div class="sec-in">
+    <h2>A family burger stand with a drive-thru</h2>
+    <p>Hamburgers 4 All makes its burgers in-house, every day. Customers keep coming back for the BBQ burger, the Philly cheesesteak and the chicken schnitzel burger. The grilled chicken breast is marinated in a family recipe. Pull through the drive-thru or call ahead and pick it up hot.</p>
+    <div class="facts">
+      <div class="fact"><b>4.7★</b><span>Google rating</span></div>
+      <div class="fact"><b>Drive-thru</b><span>And take-out</span></div>
+      <div class="fact"><b>From $8.75</b><span>Cheeseburger</span></div>
+    </div>
+  </div>
+  <div class="dpic sec-in"><img src="building.jpg" alt="The Hamburgers 4 All drive-thru on Jefferson Blvd"></div>
+</div></section>
+
+<section class="revs band"><div class="wrap">
+  <h2 class="sec-in">What customers say</h2>
+  <div class="qgrid">
+    <blockquote class="sec-in"><div class="stars" aria-label="5 stars">★★★★★</div>"Burgers are delicious and are non greasy."<cite>Google review</cite></blockquote>
+    <blockquote class="sec-in"><div class="stars" aria-label="5 stars">★★★★★</div>"Best place in Windsor to get a chicken schnitzel burger hands down."<cite>Customer review</cite></blockquote>
+    <blockquote class="sec-in"><div class="stars" aria-label="5 stars">★★★★★</div>"My wife and I both ate for under $25 and had great burgers and fries!"<cite>Customer review</cite></blockquote>
+  </div>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap">
+  <h2 class="sec-in">Pull up to the window</h2>
+  <div class="vgrid">
+    <div class="card sec-in"><h3>Find us</h3><p>3100 Jefferson Blvd<br>Windsor, ON N8T 3E8</p><p style="margin-top:14px"><a class="btn b-red" href="https://www.google.com/maps/search/?api=1&query=Hamburgers+4+All+3100+Jefferson+Blvd+Windsor+ON">Get directions</a></p></div>
+    <div class="card sec-in"><h3>Hours</h3><table class="hours"><tr><td>Monday to Friday</td><td>11 am – 7 pm</td></tr><tr><td>Saturday &amp; Sunday</td><td>Closed</td></tr></table><p style="margin-top:10px;font-size:13px;color:var(--mute)">Hours shown for preview. Please confirm.</p></div>
+    <div class="card sec-in"><h3>Order</h3><p>Call: (519) 915-0667</p><p>Pay with credit, debit, Apple Pay or Google Pay.</p><p style="margin-top:14px"><a class="btn b-red" href="https://www.ubereats.com/ca/store/hamburgers-4-all/3Mju45MUWzWM3gUESEB04A">Order on Uber Eats</a></p></div>
+  </div>
+</div></section>
+
+<div class="check" aria-hidden="true"></div>
+<footer><div class="fgrid"><span>© Hamburgers 4 All · 3100 Jefferson Blvd, Windsor · (519) 915-0667</span><span>Demo website designed by Abdul BenHassan</span></div></footer>
+
+<script>
+{
+const menu=[
+ {c:"Burgers",n:"Cheeseburger",d:"Cheese, lettuce, tomato, onion, ketchup and mayo.",p:8.75},
+ {c:"Burgers",n:"Double Cheeseburger",d:"Two patties with cheese and all the classic toppings.",p:13.75},
+ {c:"Burgers",n:"Triple Cheeseburger",d:"Three patties for the serious appetite.",p:17.49},
+ {c:"Burgers",n:"Bacon Cheeseburger",d:"Bacon, cheese, lettuce, tomato, onion, ketchup and mayo.",p:12.49,hot:1},
+ {c:"Burgers",n:"BBQ Burger",d:"Bacon, cheese, jalapeños, BBQ sauce and the classic toppings.",p:13.10,hot:1},
+ {c:"Burgers",n:"Chicken Schnitzel Burger",d:"Breaded chicken breast, lettuce, tomato and mayo.",p:12.49},
+ {c:"Burgers",n:"Fish Burger",d:"Pink salmon, lettuce, tomato, onion and mayo.",p:12.49},
+ {c:"Burgers",n:"Veggie Burger",d:"Lettuce, tomato, onion and ketchup.",p:12.49},
+ {c:"Sandwiches & dogs",n:"Philly Cheesesteak",d:"Steak and cheese with grilled onions, mushrooms and peppers.",p:12.49,hot:1},
+ {c:"Sandwiches & dogs",n:"Grilled Chicken Sandwich",d:"Fresh chicken breast marinated in a family recipe.",p:11.99},
+ {c:"Sandwiches & dogs",n:"Coney Island Hot Dog",d:"All-beef hot dog with chili, cheese, onions and mustard.",p:9.99,hot:1},
+ {c:"Sandwiches & dogs",n:"Hot Dog",d:"All-beef hot dog with ketchup and mustard.",p:7.49},
+ {c:"Sides & treats",n:"Fries",d:"Golden and crispy.",p:4.49},
+ {c:"Sides & treats",n:"Poutine",d:"Fries, cheese curds and gravy.",p:8.99},
+ {c:"Sides & treats",n:"Onion Rings",d:"Crispy battered rings.",p:5.99},
+ {c:"Sides & treats",n:"Milkshake",d:"Real ice cream milkshake.",p:6.49},
+ {c:"Sides & treats",n:"Cheesecake",d:"A sweet slice to finish.",p:5.49}
+];
+const combos=[["Cheeseburger Combo",13.75],["Philly Cheesesteak Combo",17.49],["Bacon Cheeseburger Combo",17.49],["BBQ Burger Combo",18.10],["Double Cheeseburger Combo",18.75],["Coney Island Hot Dog Combo",14.99]];
+const cats=["All",...new Set(menu.map(m=>m.c))];
+const grid=document.getElementById("grid"),tabs=document.getElementById("tabs");
+const esc=t=>String(t).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const render=cat=>{
+  grid.innerHTML=menu.filter(m=>cat==="All"||m.c===cat).map((m,i)=>`<article class="item${m.hot?" hot":""}" style="animation-delay:${i*0.035}s"><div class="top"><h3>${esc(m.n)}</h3><span class="price">$${m.p.toFixed(2)}</span></div><p>${esc(m.d)}</p></article>`).join("");
+  for(const b of tabs.children)b.setAttribute("aria-pressed",b.dataset.c===cat);
+};
+tabs.innerHTML=cats.map(c=>`<button class="tab" type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)render(b.dataset.c)});
+render("All");
+document.getElementById("plate").innerHTML=combos.map(c=>`<div><b>${esc(c[0])}</b><span>$${c[1].toFixed(2)}</span></div>`).join("");
+const words=["Homemade burgers","Philly cheesesteak","Coney Island hot dogs","Milkshakes","Chicken schnitzel","Drive-thru","Jefferson Blvd"];
+document.getElementById("track").innerHTML=[...words,...words].map(w=>`<span>${esc(w)} ★</span>`).join("");
+const st=document.getElementById("stack");
+st.addEventListener("click",()=>{st.classList.toggle("again")});
+}
+</script>
+</body>
+</html>
