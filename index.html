@@ -56,7 +56,9 @@ nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-bo
 .dot{width:12px;height:12px;border-radius:50%;background:#8c93a4;flex:none}
 .status.open .dot{background:#2ec46f;animation:ping 2s infinite}
 .photo{grid-area:photo;margin:0;position:relative}
-.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:78% 100%;border-radius:20px;box-shadow:14px 14px 0 var(--red)}
+.frame{overflow:hidden;border-radius:20px;box-shadow:14px 14px 0 var(--red);background:#0d1220}
+.frame img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:78% 100%;transform-origin:62% 100%;animation:camera 4s cubic-bezier(.25,.1,.25,1) forwards;will-change:transform}
+@keyframes camera{from{transform:scale(1)}to{transform:scale(1.04)}}
 .lane{height:34px;background:var(--asph);position:relative;overflow:hidden}
 .lane:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--yel)}
 .lane:after{content:"";position:absolute;left:0;right:0;top:18px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 70px);opacity:.75}
@@ -125,7 +127,8 @@ footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-siz
 .eye{margin-bottom:8px;font-size:14px}
 .dish{font-size:clamp(40px,11.5vw,56px)}
 .tagp{margin:12px 0 16px;font-size:22px}
-.photo img{aspect-ratio:16/11;box-shadow:8px 8px 0 var(--red);border-radius:16px}
+.frame{box-shadow:8px 8px 0 var(--red);border-radius:16px}
+.frame img{aspect-ratio:16/11}
 .hctas{margin-top:22px}
 .hctas .btn{flex:1 1 100%}
 .desc{margin:14px 0 0;font-size:16px}
@@ -150,7 +153,7 @@ footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-siz
     <p class="eye">Homemade burgers made in-house</p>
     <h1 class="dish">Triple <span>Cheeseburger</span></h1>
     <p class="tagp">$17.49</p>
-    <figure class="photo"><img src="triple.jpg" alt="Triple Cheeseburger with three patties, melted cheese, lettuce, tomato and red onion, with fries"></figure>
+    <figure class="photo"><div class="frame"><img src="triple.jpg" alt="Triple Cheeseburger with three patties, melted cheese, lettuce, tomato and red onion, with fries" fetchpriority="high"></div></figure>
     <p class="desc">Three patties with cheese, lettuce, tomatoes, onions, ketchup and mayo.</p>
     <div class="hctas"><a class="btn b-red" href="#menu">View menu</a></div>
     <div class="status" id="status"><span class="dot"></span><span id="stxt" style="white-space:nowrap">Open Monday to Friday, 11 am – 7 pm</span><span class="rt"><b>★ 4.7</b> on Google</span></div>
