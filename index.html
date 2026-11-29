@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a family-run drive-thru burger stand, proud and friendly
-   IDEA the building itself: grey-trimmed navy gable sign with arched pink "HAMBURGERS", red pillars, yellow curb lines, a drive-thru menu board
-   PICTURE the gable sign as the headline, framing a close-up of the homemade triple cheeseburger between two red pillars
-   COLOUR sign navy #1c2540 dominant, pillar red #c8282e, sign pink #ef5b78, curb yellow #f2c230, asphalt #2a2c31
-   TYPE Alfa Slab One (the sign's slab lettering) + Work Sans
-   LAYOUT phone: sign, burger window, one line, big call button, open status; laptop: sign across the top, pillars framing text left and burger right */
+/* VOICE occasion: a family-run drive-thru burger stand's own takeout menu
+   IDEA a takeout menu with the featured item up front: navy menu card, chunky slab lettering, yellow menu-board price tags
+   PICTURE the real Triple Cheeseburger photo, large, with a red offset block like a printed menu
+   COLOUR navy #1c2540 dominant, red #c8282e, sign pink #ef5b78, price yellow #f2c230, asphalt lane divider
+   TYPE Alfa Slab One for the wordmark, dish names and headings; Work Sans for prices, buttons and text
+   LAYOUT laptop: dish name, price and View menu left, burger photo right; phone: name, price, photo, View menu in the first screen */
 :root{color-scheme:light;--navy:#1c2540;--navy2:#141b30;--trim:#b9bfc9;--red:#c8282e;--pink:#ef5b78;--yel:#f2c230;--asph:#2a2c31;--ink:#171b26;--bg:#ffffff;--soft:#f3f4f7;--mute:#5b6273;--board:#111829}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -34,39 +34,28 @@ h2{font-size:clamp(32px,4.6vw,50px)}
 /* nav */
 nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-bottom:3px solid var(--trim)}
 .nav{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:1300px;margin:0 auto}
-.logo{font-family:"Alfa Slab One",Rockwell,serif;font-size:19px;text-decoration:none;color:var(--pink);white-space:nowrap}
+.logo{font-family:"Alfa Slab One",Rockwell,serif;font-size:22px;text-decoration:none;color:var(--pink);white-space:nowrap}
 .logo span{color:#fff}
 .links{display:flex;gap:22px;margin-left:auto}
 .links a{text-decoration:none;font-weight:700;color:#fff}
 .links a:hover{color:var(--yel)}
 .nav .btn{min-height:44px;padding:0 16px;font-size:15px;box-shadow:none}
 /* hero */
-.hero{background:var(--soft);padding:clamp(18px,3vw,36px) max(4vw,12px) 0}
-.sign{position:relative;max-width:980px;margin:0 auto;background:var(--trim);clip-path:polygon(0 34%,50% 0,100% 34%,100% 100%,0 100%);padding:7px 7px 0;filter:drop-shadow(0 8px 0 rgba(0,0,0,.08))}
-.fascia{background:var(--navy);clip-path:polygon(0 34%,50% 0,100% 34%,100% 100%,0 100%);padding:clamp(18px,3vw,30px) 4% clamp(14px,2vw,22px)}
-.fascia svg{display:block;width:100%;max-width:500px;margin:0 auto;height:auto}
-.fascia text{font-family:"Alfa Slab One",Rockwell,serif}
-.arch{fill:var(--pink);stroke:#fff;stroke-width:2.5px;paint-order:stroke;opacity:0;animation:lightup .5s .25s forwards}
-.four{fill:var(--pink);stroke:#fff;stroke-width:2px;paint-order:stroke;opacity:0;animation:lightup .5s .55s forwards}
-.ff{fill:#fff;font-family:"Work Sans",sans-serif!important;font-weight:800;letter-spacing:.06em;opacity:0;animation:lightup .5s .8s forwards}
-.lot{position:relative;max-width:980px;margin:0 auto;display:grid;grid-template-columns:clamp(14px,4vw,58px) minmax(0,1fr) clamp(14px,4vw,58px);background:#fff}
-.pillar{background:linear-gradient(90deg,#8f1a1f,#d5383e 45%,#a61f25);position:relative}
-.pillar:after{content:"";position:absolute;left:-3px;right:-3px;bottom:0;height:16px;background:#d9dbe0;border-radius:3px 3px 0 0}
-.window{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(18px,3vw,40px);padding:clamp(22px,3vw,40px)}
-.tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--red);margin:0 0 10px}
-.tag svg{width:20px;height:20px}
-.pitch{font-family:"Alfa Slab One",Rockwell,serif;font-size:clamp(28px,3.2vw,40px);line-height:1.05;color:var(--navy);margin:0}
-.pitch em{font-style:normal;color:var(--red)}
-.sub{margin:14px 0 20px;color:var(--mute);font-size:17px;max-width:30em}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.status{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:700;font-size:15px}
-.dot{width:12px;height:12px;border-radius:50%;background:#9aa0ab;flex:none}
-.status.open .dot{background:#22a45d;box-shadow:0 0 0 0 rgba(34,164,93,.5);animation:ping 2s infinite}
-.rating{color:var(--mute);font-weight:600;margin:6px 0 0 22px;font-size:15px}
-.rating b{color:var(--ink)}
-.shot{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(28,37,64,.22)}
-.shot img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:60% 50%}
-.shot figcaption{position:absolute;left:12px;bottom:12px;background:var(--yel);color:var(--ink);font-weight:800;font-size:14px;padding:6px 12px;border-radius:8px}
+.hero{background:var(--navy);color:#fff}
+.feat{max-width:1200px;margin:0 auto;padding:clamp(22px,4vw,56px) max(5vw,16px) clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"eye photo" "name photo" "price photo" "desc photo" "ctas photo" "status photo";grid-template-rows:1fr repeat(4,auto) 1fr;column-gap:clamp(24px,4vw,64px);align-items:center}
+.eye{grid-area:eye;margin:0 0 12px;font-weight:800;font-size:15px;color:var(--yel);align-self:end}
+.dish{grid-area:name;font-size:clamp(50px,6.4vw,92px);line-height:.92;color:#fff}
+.dish span{display:block;color:var(--pink)}
+.tagp{grid-area:price;justify-self:start;margin-top:18px;display:inline-flex;align-items:baseline;gap:10px;background:var(--yel);color:var(--ink);border-radius:6px;padding:6px 14px;font:800 26px "Work Sans",sans-serif;box-shadow:3px 3px 0 #b88f12}
+.tagp small{font-size:14px;font-weight:700}
+.desc{grid-area:desc;margin:18px 0 22px;color:#c9cfdf;font-size:17px;max-width:26em}
+.hctas{grid-area:ctas;display:flex;gap:12px;flex-wrap:wrap}
+.status{grid-area:status;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:18px;font-weight:700;font-size:15px;color:#dfe3ee;align-self:start}
+.status b{color:#fff}
+.dot{width:12px;height:12px;border-radius:50%;background:#8c93a4;flex:none}
+.status.open .dot{background:#2ec46f;animation:ping 2s infinite}
+.photo{grid-area:photo;margin:0;position:relative}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:78% 100%;border-radius:20px;box-shadow:14px 14px 0 var(--red)}
 .lane{height:34px;background:var(--asph);position:relative;overflow:hidden}
 .lane:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--yel)}
 .lane:after{content:"";position:absolute;left:0;right:0;top:18px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 70px);opacity:.75}
@@ -88,13 +77,13 @@ nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-bo
 .row h3{font-size:20px;color:#fff}
 .row .pop{font:800 12px "Work Sans",sans-serif;color:var(--pink);margin-left:8px;vertical-align:3px;white-space:nowrap}
 .row p{grid-column:1/-1;margin:0;color:#9ea6bd;font-size:14.5px}
-.row .pr{font-family:"Alfa Slab One",Rockwell,serif;font-size:21px;color:var(--yel);white-space:nowrap}
+.row .pr{font:800 19px "Work Sans",sans-serif;color:var(--yel);white-space:nowrap}
 .combo{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:center;background:var(--red);border-radius:18px;padding:clamp(20px,3vw,32px)}
 .combo h3{font-size:clamp(24px,3vw,32px)}
 .combo p{margin:8px 0 0;color:#ffe3e5}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}
 .cgrid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.3);padding:7px 0;font-weight:700}
-.cgrid span{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;color:var(--yel);white-space:nowrap}
+.cgrid span{font-weight:800;color:var(--yel);white-space:nowrap}
 .note{font-size:13px;color:#8f97ad;margin-top:16px}
 /* photos */
 .ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -124,24 +113,25 @@ nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-bo
 .vbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-size:14px}
 .fgrid{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
-@keyframes lightup{0%{opacity:0}40%{opacity:.85}55%{opacity:.35}100%{opacity:1}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,164,93,.5)}70%{box-shadow:0 0 0 10px rgba(34,164,93,0)}100%{box-shadow:0 0 0 0 rgba(34,164,93,0)}}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.arch,.four,.ff{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media (max-width:860px){
 .links{display:none}
 .nav .btn{margin-left:auto}
-.window{grid-template-columns:minmax(0,1fr);padding:14px 14px 22px;gap:16px}
-.shot{order:-1}
-.shot img{aspect-ratio:16/9}
+.feat{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"eye" "name" "price" "photo" "ctas" "desc" "status";padding-top:18px}
+.eye{margin-bottom:8px;font-size:14px}
+.dish{font-size:clamp(40px,11.5vw,56px)}
+.tagp{margin:12px 0 16px;font-size:22px}
+.photo img{aspect-ratio:16/11;box-shadow:8px 8px 0 var(--red);border-radius:16px}
+.hctas{margin-top:22px}
+.hctas .btn{flex:1 1 100%}
+.desc{margin:14px 0 0;font-size:16px}
 .bbody,.combo,.vgrid{grid-template-columns:minmax(0,1fr)}
 .panel{min-height:190px}
 .quotes{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:480px){
-.ctas .btn{flex:1 1 100%}
 .cgrid{grid-template-columns:minmax(0,1fr)}
-.pitch{font-size:27px}
-.sub{font-size:16px;margin:10px 0 16px}
 }
 </style>
 </head>
@@ -153,39 +143,20 @@ footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-siz
 </div></nav>
 
 <header class="hero" id="top">
-  <h1 class="sr">Hamburgers 4 All: homemade burgers, fast food and take-out at a drive-thru on Jefferson Blvd, Windsor</h1>
-  <div class="sign" aria-hidden="true"><div class="fascia">
-    <svg viewBox="0 0 600 206">
-      <path id="arc" d="M96 132 Q300 36 504 132" fill="none"/>
-      <text class="arch" font-size="52"><textPath href="#arc" startOffset="50%" text-anchor="middle">HAMBURGERS</textPath></text>
-      <g transform="translate(282 104) scale(.85)" class="four"><path d="M2 14C2 5 10 0 21 0s19 5 19 14z" fill="#e9a44a"/><rect x="0" y="15" width="42" height="6" rx="3" fill="#6b3b1f"/><rect x="1" y="21" width="40" height="3" fill="#f2c230"/><rect x="1" y="24" width="40" height="3" fill="#4caf50"/><path d="M1 28h40c0 5-6 7-20 7S1 33 1 28z" fill="#e9a44a"/></g>
-      <text class="four" x="300" y="170" font-size="34" text-anchor="middle">4 ALL</text>
-      <text class="ff" x="300" y="200" font-size="25" text-anchor="middle">FAST FOOD &amp; TAKE OUT</text>
-    </svg>
-  </div></div>
-  <div class="lot">
-    <div class="pillar" aria-hidden="true"></div>
-    <div class="window">
-      <div>
-        <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-6h14l2 6v5h-2v2h-3v-2H8v2H5v-2H3z" fill="#c8282e"/><circle cx="7.5" cy="14.5" r="1.5" fill="#fff"/><circle cx="16.5" cy="14.5" r="1.5" fill="#fff"/></svg>Drive-thru on Jefferson Blvd</p>
-        <p class="pitch">Homemade burgers, <em>made in-house</em> every day.</p>
-        <p class="sub">Cheeseburgers from $8.75, Philly cheesesteaks, wings and real milkshakes. Pull up to the window or call ahead and pick it up hot.</p>
-        <div class="ctas">
-          <a class="btn b-red" href="tel:+15199150667">Call (519) 915-0667</a>
-          <a class="btn b-ghost" href="#menu">See the menu</a>
-        </div>
-        <div class="status" id="status"><span class="dot"></span><span id="stxt">Open Monday to Friday, 11 am – 7 pm</span></div>
-        <p class="rating"><b>★ 4.7</b> from 400+ Google reviews</p>
-      </div>
-      <figure class="shot" style="margin:0"><img src="triple.jpg" alt="Triple cheeseburger with lettuce, tomato and red onion next to fries"><figcaption>Triple Cheeseburger · $17.49</figcaption></figure>
-    </div>
-    <div class="pillar" aria-hidden="true"></div>
+  <div class="feat">
+    <p class="eye">Homemade burgers made in-house</p>
+    <h1 class="dish">Triple <span>Cheeseburger</span></h1>
+    <p class="tagp">$17.49</p>
+    <figure class="photo"><img src="triple.jpg" alt="Triple Cheeseburger with three patties, melted cheese, lettuce, tomato and red onion, with fries"></figure>
+    <p class="desc">Three patties with cheese, lettuce, tomatoes, onions, ketchup and mayo.</p>
+    <div class="hctas"><a class="btn b-red" href="#menu">View menu</a></div>
+    <div class="status" id="status"><span class="dot"></span><span id="stxt" style="white-space:nowrap">Open Monday to Friday, 11 am – 7 pm</span><span style="white-space:nowrap">· <b>★ 4.7</b> on Google</span></div>
   </div>
   <div class="lane" aria-hidden="true"></div>
 </header>
 
 <section class="boardsec band" id="menu"><div class="wrap">
-  <div class="bhead"><div><h2>The menu board</h2><p>Burgers come with lettuce, tomato, onion, ketchup and mayo unless noted.</p></div></div>
+  <div class="bhead"><div><h2>Menu</h2><p>Burgers come with lettuce, tomato, onion, ketchup and mayo unless noted.</p></div></div>
   <div class="board">
     <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs"></div>
     <div class="bbody" id="bbody" role="tabpanel">
@@ -201,7 +172,7 @@ footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-siz
 </div></section>
 
 <section class="band" id="photos"><div class="wrap">
-  <div class="ghead"><div><h2>Fresh off the grill</h2><p>Real food from the Hamburgers 4 All kitchen.</p></div>
+  <div class="ghead"><div><h2>Photos</h2><p>Real food from the Hamburgers 4 All kitchen.</p></div>
     <div class="arrows"><button type="button" id="gprev" aria-label="Previous photos">←</button><button type="button" id="gnext" aria-label="Next photos">→</button></div></div>
   <div class="strip" id="strip" tabindex="0" aria-label="Food photos">
     <figure class="wide"><img src="schnitzel.jpg" alt="Chicken schnitzel burger with fries and a can of pop"><figcaption>Chicken schnitzel combo</figcaption></figure>
@@ -214,7 +185,7 @@ footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-siz
 </div></section>
 
 <section class="revs band"><div class="wrap">
-  <h2>Ask the regulars</h2>
+  <h2>Reviews</h2>
   <div class="quotes">
     <blockquote>"Burgers are delicious and are non greasy."<cite>Google review</cite></blockquote>
     <blockquote>"Best place in Windsor to get a chicken schnitzel burger hands down."<cite>Customer review</cite></blockquote>
@@ -225,7 +196,7 @@ footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-siz
 <section class="band" id="visit"><div class="wrap vgrid">
   <div class="vpic"><img src="building.jpg" alt="The Hamburgers 4 All drive-thru building with its navy sign and red pillars"></div>
   <div class="info">
-    <h2>Pull up to the window</h2>
+    <h2>Hours &amp; directions</h2>
     <p style="margin-top:16px">3100 Jefferson Blvd, Windsor, ON N8T 3E8</p>
     <p>Drive-thru and take-out. Pay with credit, debit, Apple Pay or Google Pay.</p>
     <table class="hours" id="hours"><tr data-d="1-5"><td>Monday to Friday</td><td>11 am – 7 pm</td></tr><tr data-d="6-0"><td>Saturday &amp; Sunday</td><td>Closed</td></tr></table>
@@ -245,8 +216,8 @@ footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-siz
 const sections=[
  {n:"Burgers",img:"triple.jpg",items:[
   ["Cheeseburger","Cheese, lettuce, tomato, onion, ketchup and mayo.",8.75],
-  ["Double Cheeseburger","Two homemade patties with cheese.",13.75],
-  ["Triple Cheeseburger","Three patties for the serious appetite.",17.49],
+  ["Double Cheeseburger","Cheese, lettuce, tomato, onion, ketchup and mayo.",13.75],
+  ["Triple Cheeseburger","Cheese, lettuce, tomato, onion, ketchup and mayo.",17.49],
   ["Bacon Cheeseburger","Bacon and cheese with the classic toppings.",12.49,1],
   ["BBQ Burger","Bacon, cheese, jalapeños and BBQ sauce.",13.10,1],
   ["Fish Burger","Pink salmon, lettuce, tomato, onion and mayo.",12.49],
