@@ -39,7 +39,7 @@ nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-bo
 .links{display:flex;gap:22px;margin-left:auto}
 .links a{text-decoration:none;font-weight:700;color:#fff}
 .links a:hover{color:var(--yel)}
-.nav .btn{min-height:44px;padding:0 16px;font-size:15px;box-shadow:none}
+.nav .btn{min-height:44px;padding:0 16px;font-size:15px;box-shadow:none;white-space:nowrap;flex:none}
 /* hero */
 .hero{background:var(--navy);color:#fff}
 .feat{max-width:1200px;margin:0 auto;padding:clamp(22px,4vw,56px) max(5vw,16px) clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"eye photo" "name photo" "price photo" "desc photo" "ctas photo" "status photo";grid-template-rows:1fr repeat(4,auto) 1fr;column-gap:clamp(24px,4vw,64px);align-items:center}
@@ -52,6 +52,7 @@ nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-bo
 .hctas{grid-area:ctas;display:flex;gap:12px;flex-wrap:wrap}
 .status{grid-area:status;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:18px;font-weight:700;font-size:15px;color:#dfe3ee;align-self:start}
 .status b{color:#fff}
+.rt{white-space:nowrap;padding-left:10px;border-left:1px solid #4a5370}
 .dot{width:12px;height:12px;border-radius:50%;background:#8c93a4;flex:none}
 .status.open .dot{background:#2ec46f;animation:ping 2s infinite}
 .photo{grid-area:photo;margin:0;position:relative}
@@ -118,6 +119,8 @@ footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-siz
 @media (max-width:860px){
 .links{display:none}
 .nav .btn{margin-left:auto}
+.logo{font-size:18px}
+.rt{border:0;padding-left:22px}
 .feat{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"eye" "name" "price" "photo" "ctas" "desc" "status";padding-top:18px}
 .eye{margin-bottom:8px;font-size:14px}
 .dish{font-size:clamp(40px,11.5vw,56px)}
@@ -150,7 +153,7 @@ footer{background:var(--navy2);color:#cdd2df;padding:24px max(5vw,16px);font-siz
     <figure class="photo"><img src="triple.jpg" alt="Triple Cheeseburger with three patties, melted cheese, lettuce, tomato and red onion, with fries"></figure>
     <p class="desc">Three patties with cheese, lettuce, tomatoes, onions, ketchup and mayo.</p>
     <div class="hctas"><a class="btn b-red" href="#menu">View menu</a></div>
-    <div class="status" id="status"><span class="dot"></span><span id="stxt" style="white-space:nowrap">Open Monday to Friday, 11 am – 7 pm</span><span style="white-space:nowrap">· <b>★ 4.7</b> on Google</span></div>
+    <div class="status" id="status"><span class="dot"></span><span id="stxt" style="white-space:nowrap">Open Monday to Friday, 11 am – 7 pm</span><span class="rt"><b>★ 4.7</b> on Google</span></div>
   </div>
   <div class="lane" aria-hidden="true"></div>
 </header>
